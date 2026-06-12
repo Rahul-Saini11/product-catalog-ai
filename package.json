@@ -1,0 +1,19 @@
+{
+  "name": "instagram-product-catalog-poc",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "normalize": "npm --workspace @catalog-poc/catalog-service run normalize",
+    "ingest": "npm --workspace @catalog-poc/catalog-service run ingest",
+    "ml": "npm --workspace @catalog-poc/catalog-service run ingest",
+    "discover-products": "npm --workspace @catalog-poc/catalog-service run discover-products",
+    "clusters:generate": "npm --workspace @catalog-poc/catalog-service run discover-products",
+    "search:image-similar": "npm --workspace @catalog-poc/catalog-service run search:image-similar",
+    "prisma:generate": "npm --workspace @catalog-poc/catalog-service run prisma:generate",
+    "prisma:migrate": "npm --workspace @catalog-poc/catalog-service run prisma:migrate",
+    "pipeline": "npm run normalize && npm run ingest && npm run discover-products"
+  }
+}

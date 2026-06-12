@@ -1,0 +1,31 @@
+{
+  "name": "@catalog-poc/catalog-service",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "normalize": "node --import tsx/esm src/scripts/normalize.ts",
+    "ingest": "node --import tsx/esm src/scripts/ingest-embeddings.ts",
+    "ml": "node --import tsx/esm src/scripts/ingest-embeddings.ts",
+    "discover-products": "node --import tsx/esm src/scripts/discover-products.ts",
+    "clusters:generate": "node --import tsx/esm src/scripts/discover-products.ts",
+    "search:image-similar": "node --import tsx/esm src/scripts/search-image-similar.ts",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "python:embed": "python3 ../../ml/embed.py",
+    "python:discover": "python3 ../../ml/discover.py",
+    "python:search:image-similar": "python3 ../../ml/search_image_similar.py"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.0.2",
+    "@prisma/client": "^5.22.0",
+    "dotenv": "^16.4.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "prisma": "^5.22.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

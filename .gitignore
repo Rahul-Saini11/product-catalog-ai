@@ -1,0 +1,15 @@
+node_modules/
+.env
+apps/catlog-service/.env
+ml/.env
+ml/.env.example
+.pycache/
+.venv/
+venv/
+data/graph.json
+data/raw-posts.json
+data/normalized-posts.json
+data/embeddings.json
+data/image-embeddings.json
+data/clusters.json
+data/image-cache/

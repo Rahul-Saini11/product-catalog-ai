@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Post {
+  id              String           @id
+  caption         String           @db.Text
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  images          PostImage[]
+  imageEmbeddings ImageEmbedding[]
+  clusters        ClusterPost[]
+}
+
+model PostImage {
+  id        String   @id @default(cuid())
+  postId    String
+  url       String   @db.Text
+  position  Int
+  createdAt DateTime @default(now())
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, position])
+  @@index([postId])
+}
+
+model ImageEmbedding {
+  id        String                @id
+  postId    String
+  imageUrl  String                @db.Text
+  position  Int
+  modelName String
+  embedding Unsupported("vector")
+  createdAt DateTime              @default(now())
+  post      Post                  @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, position])
+  @@index([postId])
+}
+
+model Cluster {
+  id        String        @id
+  createdAt DateTime      @default(now())
+  posts     ClusterPost[]
+}
+
+model ClusterPost {
+  clusterId String
+  postId    String
+  cluster   Cluster @relation(fields: [clusterId], references: [id], onDelete: Cascade)
+  post      Post    @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@id([clusterId, postId])
+  @@index([postId])
+}
